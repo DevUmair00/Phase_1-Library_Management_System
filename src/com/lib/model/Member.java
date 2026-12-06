@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Member extends Person {
 
-    public List<Book> borrowedBooks = new ArrayList<>(3);
+    private final List<Book> borrowedBooks = new ArrayList<>();
 
     public Member( ){    }
 
@@ -17,12 +17,29 @@ public class Member extends Person {
 
     public void viewBorrowedBook()
     {
-        for (Book book : borrowedBooks) System.out.println(book.toString());
+        for (Book book : borrowedBooks)
+            System.out.println(book.toString());
+    }
+
+    public void addBorrowedBook(Book book){
+        borrowedBooks.add(book);
+    }
+
+    public void removeBorrowedBook(Book book){
+        borrowedBooks.remove(book);
+    }
+
+    public int getBorrowedBookCount(){
+        return borrowedBooks.size();
+    }
+
+    public boolean hasBorrowedBook(Book book){
+        return borrowedBooks.contains(book);
     }
 
     @Override
     public String toString(){
-        return "Member ID : " + getId() + " - Name : " + getName();
+        return "\nMember ID : " + getId() + " - Name : " + getName();
     }
 
 }

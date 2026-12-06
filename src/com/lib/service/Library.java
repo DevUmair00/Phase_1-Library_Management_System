@@ -227,12 +227,12 @@ public class Library implements Borrowable{
             return;
         }
 
-        if(m.borrowedBooks.size() >=3){
+        if(m.getBorrowedBookCount() >=3){
             System.out.println("You have already borrowed 3 books...");
             return;
         }
 
-        m.borrowedBooks.add(book);
+        m.addBorrowedBook(book);
         book.setAvailable(false);
 
     }
@@ -253,8 +253,14 @@ public class Library implements Borrowable{
             return;
         }
 
-        m.borrowedBooks.remove(book);
-        book.setAvailable(true);
+        if(m.hasBorrowedBook(book)) {
+            m.removeBorrowedBook(book);
+            book.setAvailable(true);
+
+            System.out.println("\nBook Returned Successfully....");
+        }
+        else
+            System.out.println("This Book is Not Borrowed By You");
 
     }
 }
